@@ -1,0 +1,22 @@
+name: Radar de licitacoes
+on:
+  schedule:
+    - cron: "17 10,15,20 * * *"   # 07:17, 12:17 e 17:17 de Brasilia
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node radar.js
+        env:
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      - if: always()
+        run: |
+          git config user.name radar
+          git config user.email radar@users.noreply.github.com
+          for f in estado.json oportunidades.json; do [ -f $f ] && git add $f; done
+          git diff --cached --quiet || (git commit -m "dados do radar" && git push)

@@ -1,0 +1,10 @@
+:root { --bg: #eef2f4; --card: #fff; --ink: #14283a; --acc: #f2b705; --urg: #b3261e; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1b26; --card: #182838; --ink: #e8eef3; --urg: #ff8a80; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.5 system-ui, sans-serif; }
+main { max-width: 720px; margin: auto; padding: 16px; }
+h1 { border-left: 6px solid var(--acc); padding-left: 12px; }
+ul { list-style: none; padding: 0; }
+li { background: var(--card); border-radius: 6px; padding: 12px; margin-bottom: 10px; border-left: 4px solid var(--acc); overflow-wrap: anywhere; }
+li.urgente { border-left-color: var(--urg); }
+.urgente strong { color: var(--urg); }
+a { color: inherit; font-weight: 600; }
